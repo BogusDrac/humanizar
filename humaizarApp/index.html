@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humanizer — Make AI Writing Sound Human</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BogusHumanizer</h1>
+  <span>AI writing detector & rewriter</span>
+</header>
+
+<div class="main">
+  <!-- Input panel -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-label">
+        <div class="dot red"></div>
+        AI-generated text
+      </div>
+      <div class="char-count" id="charCount">0 chars</div>
+    </div>
+    <textarea
+      id="inputText"
+      placeholder="Paste your AI-generated text here. The groundbreaking solution serves as a testament to our unwavering commitment to excellence, nestled at the intersection of innovation and impact..."
+      spellcheck="false"
+    ></textarea>
+  </div>
+
+  <!-- Output panel -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-label">
+        <div class="dot green"></div>
+        Humanized output
+      </div>
+    </div>
+    <div class="output-area" id="outputArea">
+      <div class="empty-state" id="emptyState">
+        <div class="big">✦</div>
+        <p>Output will appear here</p>
+      </div>
+      <div class="output-text" id="outputText"></div>
+    </div>
+    <div class="audit-section" id="auditSection">
+      <div class="audit-label">AI tells removed</div>
+      <div class="tells" id="tellsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <button class="humanize-btn" id="humanizeBtn" onclick="humanize()">
+    <span class="btn-text">Humanize</span>
+    <div class="spinner"></div>
+  </button>
+  <button class="copy-btn" id="copyBtn" onclick="copyOutput()">Copy</button>
+  <div class="status" id="statusText"></div>
+</div>
+
+<!-- pad bottom for fixed bar -->
+<div style="height: 60px;"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
